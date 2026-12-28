@@ -1,0 +1,3 @@
+SourceRuleId,TestGroupName,TestRuleName
+00rRULE00000000001,TEST-rbac-aws-sso,TEST-rule-aws-sso
+00rRULE00000000002,TEST-rbac-observability-data,

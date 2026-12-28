@@ -1,0 +1,20 @@
+# Generated run output folders & reports
+rbac_source_target_map_*/
+grouprule_test_*/
+group_membership_copy_*/
+app_control_coverage_*.csv
+*.local.csv
+
+# Local credentials & env
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+__MACOSX/
+.vscode/
+.idea/
