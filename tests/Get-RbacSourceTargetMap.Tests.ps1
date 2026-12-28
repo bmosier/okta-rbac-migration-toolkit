@@ -76,10 +76,13 @@ Describe 'Get-RbacSourceTargetMap.ps1 Offline Graph Analysis' {
 
     It 'flags deleted group references, name-based rules, and attribute-only rules in discrepancies' {
         $disc = @(Import-Csv -LiteralPath (Join-Path $script:OutDir '_discrepancies.csv'))
-        $disc.Count | Should -BeGreaterOrEqual 3
+        $categories = @($disc | ForEach-Object { $_.Category })
+        $categories | Should -Contain 'SOURCE_GROUP_UNRESOLVED'
+        $categories | Should -Contain 'NAME_BASED_CONDITION'
+        $categories | Should -Contain 'RULE_NO_GROUP_CONDITION'
         $raw = Get-Content -LiteralPath (Join-Path $script:OutDir '_discrepancies.csv') -Raw
         $raw | Should -Match '00gDELETED000000099'
-        $raw | Should -Match '00rRULE00000000005'
+        $raw | Should -Match 'Finance Department Rule'
     }
 
     It 'respects -ActiveRulesOnly by excluding INACTIVE rules' {
