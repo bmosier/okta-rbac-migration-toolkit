@@ -81,7 +81,7 @@ sequenceDiagram
 
     Note over Operator,Audit: Optional Undo (-Rollback -Execute)
     Operator->>Tool: Replay _results.csv in reverse
-    Tool->>Okta: Remove only users THIS run added; re-add only users THIS run removed
+    Tool->>Okta: Remove only users THIS run added and re-add only users THIS run removed
     Tool->>Audit: Re-verify target matches _snapshot_target_pre.csv
 ```
 
